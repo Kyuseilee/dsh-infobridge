@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "id": "src_d4cd34e56f25",
@@ -531,20 +531,6 @@
       }
     },
     {
-      "id": "src_481c2d0b10dc",
-      "name": "EdSurge",
-      "url": "https://www.edsurge.com/articles_rss",
-      "type": "rss",
-      "domain": "education",
-      "enabled": true,
-      "daily": true,
-      "priority": "official_rss",
-      "metadata": {
-        "group": "curated_v2",
-        "industry": "education"
-      }
-    },
-    {
       "id": "src_0ae151e4e081",
       "name": "Lifehacker",
       "url": "https://lifehacker.com/rss",
@@ -598,6 +584,748 @@
       "metadata": {
         "group": "curated_v2",
         "industry": "shopping"
+      }
+    },
+    {
+      "id": "src_4bef67457dde",
+      "name": "The Register",
+      "url": "https://www.theregister.com/headlines.atom",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_e9367224355f",
+      "name": "TechRadar",
+      "url": "https://www.techradar.com/rss",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_b9292236a0a4",
+      "name": "Engadget",
+      "url": "https://www.engadget.com/rss.xml",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_19ef1c77415c",
+      "name": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/feed/",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_6e805e761be8",
+      "name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/feeds/feed.rss",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_2457669deb21",
+      "name": "Nature",
+      "url": "https://www.nature.com/nature.rss",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_c2e927046f1d",
+      "name": "Science",
+      "url": "https://www.science.org/rss/news_current.xml",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_b71b04f87c61",
+      "name": "New Scientist",
+      "url": "https://www.newscientist.com/feed/home/",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_165bdc9cb119",
+      "name": "STAT",
+      "url": "https://www.statnews.com/feed/",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_5eea3e832c63",
+      "name": "Quanta",
+      "url": "https://www.quantamagazine.org/feed/",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_e3dccfc8f0ca",
+      "name": "InfoQ",
+      "url": "https://feed.infoq.com/",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_6e0c48fcfaf9",
+      "name": "Stack Overflow Blog",
+      "url": "https://stackoverflow.blog/feed/",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_6c41070e83d9",
+      "name": "Rust Blog",
+      "url": "https://blog.rust-lang.org/feed.xml",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_3f05af4bfec7",
+      "name": "BBC World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_e1f73e0efd51",
+      "name": "France 24",
+      "url": "https://www.france24.com/en/rss",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_d9f73d70d0b0",
+      "name": "DW World",
+      "url": "https://rss.dw.com/rdf/rss-en-world",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_d3bd9bb03aca",
+      "name": "ABC News",
+      "url": "https://abcnews.go.com/abcnews/topstories",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_062e7eed4883",
+      "name": "CBS News",
+      "url": "https://www.cbsnews.com/latest/rss/main",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_73a74e671b7a",
+      "name": "NBC News",
+      "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_bb220ee6e5da",
+      "name": "Politico",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_c45524e5070c",
+      "name": "The Hill",
+      "url": "https://thehill.com/feed/",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_33e0e633fb07",
+      "name": "Axios",
+      "url": "https://api.axios.com/feed/",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_491799c9fb15",
+      "name": "Rest of World",
+      "url": "https://restofworld.org/feed/latest/",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_d2ee6a3be2fe",
+      "name": "The Diplomat",
+      "url": "https://thediplomat.com/feed/",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_e1e122a29c4b",
+      "name": "Foreign Policy",
+      "url": "https://foreignpolicy.com/feed/",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_2d7ac3b21662",
+      "name": "The Economist Finance",
+      "url": "https://www.economist.com/finance-and-economics/rss.xml",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_43d2d5303b1d",
+      "name": "Fortune",
+      "url": "https://fortune.com/feed/",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_a17b0302068d",
+      "name": "Business Insider",
+      "url": "https://www.businessinsider.com/rss",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_b5e5359cc2cd",
+      "name": "McKinsey Insights",
+      "url": "https://www.mckinsey.com/insights/rss",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_fde95bab09c6",
+      "name": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_acfbf2589bb7",
+      "name": "Utility Dive",
+      "url": "https://www.utilitydive.com/feeds/news/",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_50040fa94e76",
+      "name": "Financial Times",
+      "url": "https://www.ft.com/rss/home",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_bec7d36c5ab7",
+      "name": "IGN",
+      "url": "https://feeds.ign.com/ign/all",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_729b28e319e5",
+      "name": "GameSpot",
+      "url": "https://www.gamespot.com/feeds/news/",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_5cc11a0b113b",
+      "name": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/feed",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_27abe1e97dec",
+      "name": "Kotaku",
+      "url": "https://kotaku.com/rss",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_d3cd4d2dad65",
+      "name": "Deadline",
+      "url": "https://deadline.com/feed/",
+      "type": "rss",
+      "domain": "entertainment",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "entertainment"
+      }
+    },
+    {
+      "id": "src_394608b84166",
+      "name": "IndieWire",
+      "url": "https://www.indiewire.com/feed/",
+      "type": "rss",
+      "domain": "entertainment",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "entertainment"
+      }
+    },
+    {
+      "id": "src_e382f6d858c4",
+      "name": "CBR",
+      "url": "https://www.cbr.com/feed/",
+      "type": "rss",
+      "domain": "entertainment",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "entertainment"
+      }
+    },
+    {
+      "id": "src_8e1f2d112a8b",
+      "name": "Bleeding Cool",
+      "url": "https://bleedingcool.com/feed/",
+      "type": "rss",
+      "domain": "entertainment",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "entertainment"
+      }
+    },
+    {
+      "id": "src_87af4fc0ddb1",
+      "name": "Bon Appetit",
+      "url": "https://www.bonappetit.com/feed/rss",
+      "type": "rss",
+      "domain": "lifestyle",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "lifestyle"
+      }
+    },
+    {
+      "id": "src_0e159930e415",
+      "name": "Smitten Kitchen",
+      "url": "https://smittenkitchen.com/feed/",
+      "type": "rss",
+      "domain": "lifestyle",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "lifestyle"
+      }
+    },
+    {
+      "id": "src_5d59a67f05c3",
+      "name": "Conde Nast Traveler",
+      "url": "https://www.cntraveler.com/feed/rss",
+      "type": "rss",
+      "domain": "lifestyle",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "lifestyle"
+      }
+    },
+    {
+      "id": "src_0e65fa4418c9",
+      "name": "Atlas Obscura",
+      "url": "https://www.atlasobscura.com/feeds/latest",
+      "type": "rss",
+      "domain": "lifestyle",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "lifestyle"
+      }
+    },
+    {
+      "id": "src_b26753f159c2",
+      "name": "Modern Retail",
+      "url": "https://www.modernretail.co/feed/",
+      "type": "rss",
+      "domain": "shopping",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "shopping"
+      }
+    },
+    {
+      "id": "src_842309b1e3e9",
+      "name": "Highsnobiety",
+      "url": "https://www.highsnobiety.com/feed/",
+      "type": "rss",
+      "domain": "shopping",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "shopping"
+      }
+    },
+    {
+      "id": "src_a4977d3fa497",
+      "name": "Hypebeast",
+      "url": "https://hypebeast.com/feed",
+      "type": "rss",
+      "domain": "shopping",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "shopping"
+      }
+    },
+    {
+      "id": "src_d8e939ff6c2e",
+      "name": "Inside Higher Ed",
+      "url": "https://www.insidehighered.com/rss.xml",
+      "type": "rss",
+      "domain": "education",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "education"
+      }
+    },
+    {
+      "id": "src_a2bcf5d9f6e6",
+      "name": "Nieman Lab",
+      "url": "https://www.niemanlab.org/feed/",
+      "type": "rss",
+      "domain": "social",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "social"
+      }
+    },
+    {
+      "id": "src_20ec2e9db6cf",
+      "name": "Poynter",
+      "url": "https://www.poynter.org/feed/",
+      "type": "rss",
+      "domain": "social",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "social"
+      }
+    },
+    {
+      "id": "src_7631ae1ba30a",
+      "name": "CJR",
+      "url": "https://www.cjr.org/feed",
+      "type": "rss",
+      "domain": "social",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "social"
+      }
+    },
+    {
+      "id": "src_bb2d8551fed1",
+      "name": "Canary Media",
+      "url": "https://www.canarymedia.com/rss.xml",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_8afaa99360da",
+      "name": "Inside Climate News",
+      "url": "https://insideclimatenews.org/feed/",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v4",
+        "industry": "news"
       }
     }
   ]

@@ -253,6 +253,7 @@ window.__ModuleLoader__.load({
       const [form, setForm] = useState(null)
       const [saving, setSaving] = useState(false)
       const [error, setError] = useState('')
+      const [favoritesOnly, setFavoritesOnly] = useState(false)
       const [runState, setRunState] = useState({ loading: false, message: '', error: '' })
       const domain = selected && list.data ? list.data.find((item) => item.id === selected) : null
       const reports = useJson(selected ? `/reports?domainId=${encodeURIComponent(selected)}&limit=10` : '/reports?limit=0')
@@ -296,6 +297,15 @@ window.__ModuleLoader__.load({
         }
       }
 
+      const toggleFavorite = async (item) => {
+        try {
+          await apiRequest('PUT', `/domains/${item.id}`, { favorite: !item.favorite })
+          list.reload()
+        } catch (favoriteError) {
+          setError(errorText(favoriteError))
+        }
+      }
+
       const runDomain = async () => {
         if (!domain) return
         setRunState({ loading: true, message: '生成中…', error: '' })
@@ -328,6 +338,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'ib-toolbar' },
               domain && h('button', { type: 'button', className: 'ib-button', onClick: () => setSelected(null) }, '← 全部领域'),
               domain && h('button', { type: 'button', className: 'ib-button is-primary', onClick: runDomain, disabled: runState.loading }, runState.loading ? '生成中…' : '生成领域专刊'),
+              !domain && h('button', { type: 'button', className: 'ib-button', onClick: () => setFavoritesOnly((value) => !value) }, favoritesOnly ? '显示全部' : '只看收藏'),
               h('button', { type: 'button', className: 'ib-button', onClick: () => openEditor(domain) }, domain ? '编辑领域' : '新增领域'),
               domain && !domain.builtin && h(ConfirmButton, { onConfirm: () => remove(domain) }, '删除领域'),
             ),
@@ -354,16 +365,28 @@ window.__ModuleLoader__.load({
             : h(
                 'div',
                 { className: 'ib-card-grid' },
-                list.data.map((item) =>
+                (favoritesOnly ? list.data.filter((item) => item.favorite) : list.data).map((item) =>
                   h(
-                    'button',
-                    { key: item.id, type: 'button', className: `ib-data-card is-button${item.enabled ? '' : ' is-muted'}`, onClick: () => setSelected(item.id) },
-                    h('div', { className: 'ib-data-meta' }, item.builtin ? '内置' : '自定义', ` · ${item.sourceCount} 源`),
-                    h('h3', null, item.name),
-                    h('p', null, item.description || '暂无描述'),
-                    h('div', { className: 'ib-tags' }, h('span', null, item.enabled ? '启用' : '停用'), item.dailyDefault && h('span', null, '每日'), item.reportCount > 0 && h('span', null, `${item.reportCount} 期`)),
+                    'div',
+                    { key: item.id, className: `ib-data-card${item.enabled ? '' : ' is-muted'}` },
+                    h('button', {
+                      type: 'button',
+                      className: `ib-fav${item.favorite ? ' is-on' : ''}`,
+                      'aria-label': item.favorite ? '取消收藏' : '收藏领域',
+                      'aria-pressed': item.favorite ? 'true' : 'false',
+                      onClick: () => toggleFavorite(item),
+                    }, item.favorite ? '★' : '☆'),
+                    h(
+                      'button',
+                      { type: 'button', className: 'ib-data-card-body', onClick: () => setSelected(item.id) },
+                      h('div', { className: 'ib-data-meta' }, item.builtin ? '内置' : '自定义', ` · ${item.sourceCount} 源`),
+                      h('h3', null, item.name),
+                      h('p', null, item.description || '暂无描述'),
+                      h('div', { className: 'ib-tags' }, h('span', null, item.enabled ? '启用' : '停用'), item.dailyDefault && h('span', null, '每日'), item.reportCount > 0 && h('span', null, `${item.reportCount} 期`)),
+                    ),
                   ),
                 ),
+                favoritesOnly && list.data.every((item) => !item.favorite) && h('p', { className: 'ib-data-state' }, '还没有收藏领域。'),
               ),
         ),
         form &&
@@ -1324,7 +1347,7 @@ window.__ModuleLoader__.load({
 .ib-app{
   --ib-paper:#f7f3ea;--ib-paper-2:#efe7d8;--ib-surface:#fffdf8;--ib-ink:#1e241f;--ib-text:#37453c;
   --ib-muted:#4f5b51;--ib-faint:#5f6a60;--ib-line:#d8d2c4;--ib-line-soft:#e6dfd2;
-  --ib-pine:#2b5d45;--ib-pine-deep:#1d4532;--ib-pine-tint:rgba(43,93,69,.08);--ib-control-bg:#fffdf8;--ib-control-border:#d8d2c4;
+  --ib-pine:#2b5d45;--ib-pine-deep:#1d4532;--ib-pine-tint:rgba(43,93,69,.08);--ib-control-bg:#fffdf8;--ib-control-border:#d8d2c4;--ib-card-bg:#fffdf8;
   --ib-ochre:#8d5912;--ib-seal:#b23a2e;--ib-seal-tint:rgba(178,58,46,.10);
   --ib-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
   --ib-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
@@ -1454,7 +1477,12 @@ window.__ModuleLoader__.load({
 .ib-data-head h2{margin:0;font-family:var(--ib-serif);font-size:24px;color:var(--ib-ink)}
 .ib-data-head p{margin:4px 0 0;font-size:12px;color:var(--ib-muted)}
 .ib-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ib-data-card{padding:14px 15px;border:1px solid var(--ib-line);background:rgba(255,253,248,.5)}
+.ib-data-card{position:relative;padding:0;border:1px solid var(--ib-line);background:var(--ib-card-bg);overflow:hidden}
+.ib-data-card-body{display:block;width:100%;padding:14px 42px 14px 15px;border:0;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ib-data-card-body:hover h3{color:var(--ib-pine)}
+.ib-fav{position:absolute;top:8px;right:8px;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ib-faint);font-size:19px;line-height:1;cursor:pointer}
+.ib-fav:hover{background:var(--ib-pine-tint);color:var(--ib-pine)}
+.ib-fav.is-on{color:var(--ib-ochre)}
 .ib-data-meta{font-family:var(--ib-mono);font-size:12px;letter-spacing:.06em;color:var(--ib-ochre)}
 .ib-data-card h3{margin:5px 0 6px;font-family:var(--ib-serif);font-size:18px;color:var(--ib-ink)}
 .ib-data-card p{margin:0 0 10px;font-size:12px;line-height:1.65;color:var(--ib-muted)}
@@ -1505,15 +1533,14 @@ textarea.ib-input,.ib-field textarea,.ib-prompt-editor textarea{display:block;wi
 .ib-button.is-danger:hover{background:var(--ib-seal-tint);color:var(--ib-seal)}
 .ib-filterbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0}
 .ib-filterbar .ib-input:first-child{flex:1;min-width:180px}
-.ib-domain-detail{margin:14px 0 22px;padding:14px 16px;border:1px solid var(--ib-line);background:rgba(255,253,248,.5)}
+.ib-domain-detail{margin:14px 0 22px;padding:14px 16px;border:1px solid var(--ib-line);background:var(--ib-card-bg)}
 .ib-domain-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ib-domain-stats div{display:flex;flex-direction:column;gap:2px}
 .ib-domain-stats b{font-family:var(--ib-serif);font-size:22px;color:var(--ib-ink)}
 .ib-domain-stats span{font-size:11px;color:var(--ib-muted)}
 .ib-domain-prompt{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--ib-line-soft);font-size:12px;line-height:1.7;color:var(--ib-muted)}
-.ib-data-card.is-button{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
-.ib-data-card.is-button:hover{border-color:var(--ib-pine)}
-.ib-data-card.is-muted{opacity:.62}
+.ib-data-card:hover{border-color:var(--ib-pine)}
+.ib-data-card.is-muted{opacity:.78}
 .ib-modal-backdrop{position:fixed;inset:0;z-index:2200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,23,19,.45);backdrop-filter:blur(3px)}
 .ib-modal{width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--ib-paper);border:1px solid var(--ib-line);box-shadow:0 24px 70px -20px rgba(0,0,0,.45)}
 .ib-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ib-line)}
@@ -1575,7 +1602,7 @@ textarea.ib-input,.ib-field textarea,.ib-prompt-editor textarea{display:block;wi
 .ib-prompt-actions .ib-button{margin-top:0}
 .ib-toolbar .ib-button{margin-top:0}
 .ib-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.ib-settings-block{padding:14px 16px;border:1px solid var(--ib-line);background:rgba(255,253,248,.45)}
+.ib-settings-block{padding:14px 16px;border:1px solid var(--ib-line);background:var(--ib-card-bg)}
 .ib-settings-block.is-wide{grid-column:1/-1}
 .ib-settings-block h3{margin:0 0 12px;font-family:var(--ib-serif);font-size:18px;color:var(--ib-ink)}
 .ib-settings-block .ib-switch{margin:4px 0 12px}
@@ -1592,10 +1619,11 @@ textarea.ib-input,.ib-field textarea,.ib-prompt-editor textarea{display:block;wi
 @media (max-width:700px){.ib-today-head{flex-direction:column;align-items:stretch}.ib-today-actions{justify-content:flex-start}.ib-today-heading h2{font-size:24px}}
 @media (max-width:560px){.ib-prompt-layout{grid-template-columns:1fr}.ib-prompt-editor{padding:14px 16px}.ib-prompt-editor textarea{min-height:280px}}
 @media (max-width:560px){.ib-nav-item{padding:6px 7px;font-size:12px}.ib-nav-item.is-active{padding-left:7px}}
-body[data-ds-dark-theme] .ib-app{--ib-paper:#141713;--ib-paper-2:#1b1f1a;--ib-surface:#1a1e19;--ib-ink:#ece8dd;--ib-text:#c9c6ba;--ib-muted:#aab0a4;--ib-faint:#9aa093;--ib-line:#343a31;--ib-line-soft:#292f27;--ib-pine:#7eae91;--ib-pine-deep:#a8c9b4;--ib-pine-tint:rgba(126,174,145,.1);--ib-control-bg:#1a1e19;--ib-control-border:#3a4137;--ib-ochre:#c79a58;--ib-seal:#d46a5e;--ib-seal-tint:rgba(212,106,94,.12);background:
+body[data-ds-dark-theme] .ib-app{--ib-paper:#141713;--ib-paper-2:#1b1f1a;--ib-surface:#1a1e19;--ib-ink:#ece8dd;--ib-text:#c9c6ba;--ib-muted:#aab0a4;--ib-faint:#9aa093;--ib-line:#343a31;--ib-line-soft:#292f27;--ib-pine:#7eae91;--ib-pine-deep:#a8c9b4;--ib-pine-tint:rgba(126,174,145,.1);--ib-control-bg:#1a1e19;--ib-control-border:#3a4137;--ib-card-bg:#1a1e19;--ib-ochre:#c79a58;--ib-seal:#d46a5e;--ib-seal-tint:rgba(212,106,94,.12);background:
     radial-gradient(1100px 520px at 80% -8%,rgba(126,174,145,.06),transparent 62%),
     radial-gradient(900px 500px at 4% 102%,rgba(199,154,88,.05),transparent 58%),
     var(--ib-paper)}
+body[data-ds-dark-theme] .ib-mark{background:var(--ib-pine-deep);color:#141713}
 body[data-ds-dark-theme] .ib-rail{background:rgba(27,31,26,.72)}
 body[data-ds-dark-theme] .ib-status-card{background:rgba(26,30,25,.72)}
 @media (max-width:1100px){.ib-shell{grid-template-columns:184px minmax(0,1fr)}.ib-main{padding-left:26px;padding-right:26px}.ib-hero{grid-template-columns:minmax(0,1fr) 250px;gap:26px}.ib-grid{gap:26px}}

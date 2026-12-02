@@ -168,7 +168,7 @@ assert.equal(statusResponse.status, 200)
 assert.equal(statusResponse.body.ok, true)
 assert.equal(statusResponse.body.data.name, 'dsh-infobridge')
 assert.equal(statusResponse.body.data.features.storage, true)
-assert.equal(statusResponse.body.data.status.sources, 42)
+assert.equal(statusResponse.body.data.status.sources, 94)
 assert.equal(statusResponse.body.data.status.domains, 13)
 
 const domainsResponse = await call('GET', '/dsh-infobridge/api/domains')
@@ -178,7 +178,7 @@ assert.ok(domainsResponse.body.data.some((domain) => domain.id === 'daily'))
 
 const sourcesResponse = await call('GET', '/dsh-infobridge/api/sources')
 assert.equal(sourcesResponse.status, 200)
-assert.equal(sourcesResponse.body.data.length, 42)
+assert.equal(sourcesResponse.body.data.length, 94)
 
 const createDomain = await call('POST', '/dsh-infobridge/api/domains', {
   name: '测试领域',

@@ -110,6 +110,12 @@ try {
   assert.equal(promptSetting.status, 200)
   assert.equal(promptSetting.body.data.analysisPrompt, '重点关注开发者工具链')
 
+  const favorite = await call('PUT', '/dsh-infobridge/api/domains/tech', { favorite: true })
+  assert.equal(favorite.status, 200)
+  assert.equal(favorite.body.data.favorite, true)
+  const domains = await call('GET', '/dsh-infobridge/api/domains')
+  assert.equal(domains.body.data.find((domain) => domain.id === 'tech').favorite, true)
+
   const promptCatalog = await call('GET', '/dsh-infobridge/api/prompts')
   assert.equal(promptCatalog.status, 200)
   assert.equal(promptCatalog.body.data.global, '重点关注开发者工具链')
