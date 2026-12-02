@@ -114,7 +114,7 @@ try {
   assert.equal(promptCatalog.status, 200)
   assert.equal(promptCatalog.body.data.global, '重点关注开发者工具链')
   assert.ok(Array.isArray(promptCatalog.body.data.domains))
-  assert.ok(promptCatalog.body.data.globalDefault.includes('信息差'))
+  assert.ok(promptCatalog.body.data.globalDefault.includes('信息分析师'))
   assert.ok(promptCatalog.body.data.domains.every((domain) => domain.defaultPrompt.length > 100))
   const trendPrompt = await call('PUT', '/dsh-infobridge/api/prompts/trend', { prompt: '重点看趋势拐点' })
   assert.equal(trendPrompt.status, 200)
