@@ -187,91 +187,60 @@ window.__ModuleLoader__.load({
 
     function Today({ status, run, onRun, onOpenReport }) {
       const latest = useJson('/reports?limit=1')
-      const recentArticles = useJson('/articles?limit=6')
-      const recentReports = useJson('/reports?limit=5')
-      const data = status.data
-      const counts = (data && data.status) || {}
+      const recentArticles = useJson('/articles?limit=10')
       const currentReport =
         (latest.data && latest.data.items && latest.data.items[0]) || null
+      const full = useJson(currentReport ? `/reports/${currentReport.id}` : '/reports?limit=0')
       useEffect(() => {
         if (run.result && run.result.reportId) latest.reload()
       }, [run.result && run.result.reportId])
 
       const unavailable = Boolean(status.error)
       const title = unavailable ? '无法读取数据' : currentReport ? currentReport.title : '今天还没有出刊'
-      const description = unavailable
-        ? status.error
-        : currentReport
-          ? currentReport.executiveBrief || ''
-          : '生成一次，或等下一次定时出刊。'
+      const fullReport = currentReport && full.data && full.data.id === currentReport.id ? full.data : null
+      const reportBody = fullReport ? String(fullReport.markdown || '').replace(/^#\s+[^\n]+\n?/, '') : ''
 
       return h(
-        React.Fragment,
-        null,
+        'section',
+        { className: 'ib-today-layout' },
         h(
-          'section',
-          { className: 'ib-hero', 'aria-labelledby': 'ib-hero-title' },
+          'article',
+          { className: 'ib-today-report' },
           h(
             'div',
-            null,
-            h('h2', { id: 'ib-hero-title' }, title),
-            description && h('p', { className: 'ib-deck' }, description),
+            { className: 'ib-today-head' },
             h(
               'div',
-              { className: 'ib-actions' },
-              h(
-                'button',
-                { type: 'button', className: 'ib-button is-primary', onClick: onRun, disabled: run.loading || unavailable },
-                run.loading ? '生成中…' : '生成今日情报',
-              ),
-              currentReport &&
-                h(
-                  'button',
-                  { type: 'button', className: 'ib-button', onClick: () => onOpenReport(currentReport.id) },
-                  '阅读报告',
-                ),
-              run.result && h('span', { className: 'ib-run-result' }, `${run.result.articleCount} 篇`),
-              run.error && h('span', { className: 'ib-run-result is-error' }, run.error),
+              { className: 'ib-today-heading' },
+              h('h2', null, title),
+              currentReport && h('p', null, new Date(currentReport.createdAt).toLocaleString('zh-CN')),
+            ),
+            h(
+              'div',
+              { className: 'ib-today-actions' },
+              h('button', { type: 'button', className: 'ib-button is-primary', onClick: onRun, disabled: run.loading || unavailable }, run.loading ? '生成中…' : currentReport ? '重新生成' : '生成今日情报'),
+              fullReport && h('a', { className: 'ib-button', href: `${API}/export/reports/${currentReport.id}.md` }, '导出 Markdown'),
+              fullReport && h('button', { type: 'button', className: 'ib-button', onClick: () => window.print() }, '打印'),
             ),
           ),
+          run.error && h('p', { className: 'ib-feedback is-error' }, run.error),
+          unavailable && h('p', { className: 'ib-feedback is-error' }, status.error),
+          fullReport
+            ? h(MarkdownView, { markdown: reportBody, format: fullReport.format })
+            : h('p', { className: 'ib-today-empty' }, latest.loading || full.loading ? '读取中…' : '生成一次，或等下一次定时出刊。'),
         ),
         h(
-          'div',
-          { className: 'ib-stats', 'aria-label': '数据统计' },
-          h('div', { className: 'ib-stat' }, h('b', null, counts.sources || 0), h('span', null, '信息源')),
-          h('div', { className: 'ib-stat' }, h('b', null, counts.articles || 0), h('span', null, '文章')),
-          h('div', { className: 'ib-stat' }, h('b', null, counts.reports || 0), h('span', null, '报告')),
-          h('div', { className: 'ib-stat' }, h('b', null, counts.domains || 0), h('span', null, '领域')),
-        ),
-        h(
-          'div',
-          { className: 'ib-home-grid' },
-          h(
-            'section',
-            { className: 'ib-home-col' },
-            h('h3', null, '今日文章'),
-            recentArticles.data && recentArticles.data.items && recentArticles.data.items.length > 0
-              ? h('div', { className: 'ib-home-list' }, recentArticles.data.items.map((article) =>
-                  h('a', { key: article.id, className: 'ib-home-row', href: article.url, target: '_blank', rel: 'noopener noreferrer' },
-                    h('b', null, article.title),
-                    h('span', null, `${article.sourceName || '未知来源'} · ${new Date(article.publishedAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`),
-                  ),
-                ))
-              : h('p', { className: 'ib-data-state' }, recentArticles.loading ? '读取中…' : '还没有文章。'),
-          ),
-          h(
-            'section',
-            { className: 'ib-home-col' },
-            h('h3', null, '近期报告'),
-            recentReports.data && recentReports.data.items && recentReports.data.items.length > 0
-              ? h('div', { className: 'ib-home-list' }, recentReports.data.items.map((report) =>
-                  h('button', { key: report.id, type: 'button', className: 'ib-home-row is-button', onClick: () => onOpenReport(report.id) },
-                    h('b', null, report.title),
-                    h('span', null, `${new Date(report.createdAt).toLocaleDateString('zh-CN')} · ${report.articleCount} 篇`),
-                  ),
-                ))
-              : h('p', { className: 'ib-data-state' }, recentReports.loading ? '读取中…' : '还没有报告。'),
-          ),
+          'aside',
+          { className: 'ib-today-aside', 'aria-label': '今日文章' },
+          h('h3', null, '今日文章'),
+          recentArticles.data && recentArticles.data.items && recentArticles.data.items.length > 0
+            ? h('div', { className: 'ib-today-articles' }, recentArticles.data.items.map((article) =>
+                h('a', { key: article.id, className: 'ib-today-article', href: article.url, target: '_blank', rel: 'noopener noreferrer' },
+                  h('b', null, article.title),
+                  h('span', null, `${article.sourceName || '未知来源'} · ${new Date(article.publishedAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`),
+                ),
+              ))
+            : h('p', { className: 'ib-data-state' }, recentArticles.loading ? '读取中…' : '还没有文章。'),
         ),
       )
     }
@@ -739,13 +708,14 @@ window.__ModuleLoader__.load({
       const [saving, setSaving] = useState(false)
       const [feedback, setFeedback] = useState({ text: '', error: false })
 
-      const globalTarget = { id: 'global', name: '全局要求', hint: '追加到每日、领域与文章报告', prompt: data.data ? data.data.global : '' }
-      const trendTarget = { id: 'trend', name: '趋势洞察', hint: '追加到趋势报告', prompt: data.data ? data.data.trend : '' }
+      const globalTarget = { id: 'global', name: '全局要求', hint: '追加到每日、领域与文章报告', prompt: data.data ? data.data.global : '', defaultPrompt: data.data ? data.data.globalDefault : '' }
+      const trendTarget = { id: 'trend', name: '趋势洞察', hint: '追加到趋势报告', prompt: data.data ? data.data.trend : '', defaultPrompt: data.data ? data.data.trendDefault : '' }
       const domainTargets = data.data ? data.data.domains.map((domain) => ({
         id: domain.id,
         name: domain.name,
         hint: `${domain.sourceCount || 0} 个源 · 留空使用内置模板`,
         prompt: domain.prompt || '',
+        defaultPrompt: domain.defaultPrompt || '',
       })) : []
       const targets = [globalTarget, trendTarget, ...domainTargets]
       const current = targets.find((item) => item.id === selected) || globalTarget
@@ -808,13 +778,24 @@ window.__ModuleLoader__.load({
             { className: 'ib-prompt-editor' },
             h('h2', null, current.name),
             h('p', null, current.hint),
-            h('textarea', {
-              className: 'ib-input',
-              rows: 16,
-              value: draft,
-              onChange: (event) => setDraft(event.target.value),
-              placeholder: '写下这个范围的分析重点、结构要求或需要避开的写法。',
-            }),
+            h('div', { className: 'ib-prompt-default' },
+              h('div', { className: 'ib-prompt-default-head' },
+                h('b', null, '内置 Prompt'),
+                h('span', null, `${current.defaultPrompt.length} 字`),
+              ),
+              h('pre', null, current.defaultPrompt),
+            ),
+            h('label', { className: 'ib-prompt-custom' },
+              h('b', null, '自定义补充'),
+              h('span', null, '追加到内置 Prompt 之后；留空则只使用内置内容。'),
+              h('textarea', {
+                className: 'ib-input',
+                rows: 8,
+                value: draft,
+                onChange: (event) => setDraft(event.target.value),
+                placeholder: '写下这个范围的分析重点、结构要求或需要避开的写法。',
+              }),
+            ),
             h(
               'div',
               { className: 'ib-prompt-actions' },
@@ -1452,6 +1433,22 @@ window.__ModuleLoader__.load({
 .ib-home-row.is-button{font:inherit}
 .ib-table-row.is-article{grid-template-columns:auto minmax(0,1fr) auto}
 .ib-table-row.is-select{grid-template-columns:auto minmax(0,1fr)}
+.ib-today-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:42px;align-items:start;padding:24px 0 20px}
+.ib-today-report{min-width:0}
+.ib-today-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:20px;border-bottom:2px solid var(--ib-ink)}
+.ib-today-heading{min-width:0;flex:1}
+.ib-today-heading h2{margin:0;font-family:var(--ib-serif);font-size:clamp(24px,2.4vw,34px);line-height:1.3;color:var(--ib-ink);overflow-wrap:anywhere}
+.ib-today-heading p{margin:5px 0 0;font-family:var(--ib-mono);font-size:12px;color:var(--ib-faint);overflow-wrap:anywhere}
+.ib-today-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ib-today-actions .ib-button{margin-top:0}
+.ib-today-empty{margin:40px 0;font-size:14px;color:var(--ib-muted)}
+.ib-today-aside{position:sticky;top:18px;display:flex;flex-direction:column;max-height:calc(100vh - 40px);padding:14px 15px;border:1px solid var(--ib-line);border-radius:8px;background:var(--ib-control-bg);box-shadow:0 18px 40px -30px rgba(30,36,31,.5)}
+.ib-today-aside h3{margin:0 0 8px;padding-bottom:9px;border-bottom:1px solid var(--ib-line);font-family:var(--ib-serif);font-size:18px;color:var(--ib-ink)}
+.ib-today-articles{overflow:auto;min-height:0}
+.ib-today-article{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:1px solid var(--ib-line-soft);text-decoration:none;color:inherit}
+.ib-today-article:hover b{color:var(--ib-seal)}
+.ib-today-article b{font-family:var(--ib-serif);font-size:14px;font-weight:600;line-height:1.45;color:var(--ib-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ib-today-article span{font-family:var(--ib-mono);font-size:12px;color:var(--ib-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ib-data-page{padding:30px 0 10px}
 .ib-data-head{padding-bottom:12px;border-bottom:3px solid var(--ib-ink);margin-bottom:18px}
 .ib-data-head h2{margin:0;font-family:var(--ib-serif);font-size:24px;color:var(--ib-ink)}
@@ -1566,7 +1563,14 @@ textarea.ib-input,.ib-field textarea,.ib-prompt-editor textarea{display:block;wi
 .ib-prompt-editor{padding:18px 20px;border:1px solid var(--ib-line);border-radius:8px;background:var(--ib-control-bg);min-width:0}
 .ib-prompt-editor h2{margin:0;font-family:var(--ib-serif);font-size:22px;color:var(--ib-ink)}
 .ib-prompt-editor p{margin:4px 0 14px;font-size:12px;color:var(--ib-muted)}
-.ib-prompt-editor textarea{min-height:340px;resize:vertical;line-height:1.75;font-size:14px}
+.ib-prompt-default{margin:0 0 16px;border:1px solid var(--ib-line);background:var(--ib-paper);border-radius:6px;overflow:hidden}
+.ib-prompt-default-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 11px;border-bottom:1px solid var(--ib-line-soft);font-family:var(--ib-mono);font-size:12px;color:var(--ib-muted)}
+.ib-prompt-default-head b{color:var(--ib-pine);font-weight:600}
+.ib-prompt-default pre{margin:0;padding:12px;max-height:320px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:var(--ib-mono);font-size:12px;line-height:1.7;color:var(--ib-text)}
+.ib-prompt-custom{display:flex;flex-direction:column;gap:4px}
+.ib-prompt-custom>b{font-size:14px;color:var(--ib-ink)}
+.ib-prompt-custom>span{font-size:12px;color:var(--ib-faint);margin-bottom:4px}
+.ib-prompt-custom textarea{min-height:180px;resize:vertical;line-height:1.7;font-size:14px}
 .ib-prompt-actions{display:flex;align-items:center;gap:12px;margin-top:12px}
 .ib-prompt-actions .ib-button{margin-top:0}
 .ib-toolbar .ib-button{margin-top:0}
@@ -1584,7 +1588,8 @@ textarea.ib-input,.ib-field textarea,.ib-prompt-editor textarea{display:block;wi
 @media (max-width:900px){.ib-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ib-home-grid{grid-template-columns:1fr}.ib-settings-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.ib-card-grid{grid-template-columns:1fr}.ib-settings-grid{grid-template-columns:1fr}.ib-form-row{flex-direction:column;align-items:stretch}.ib-stats{grid-template-columns:1fr 1fr}.ib-stat:nth-child(2){border-right:0}.ib-stat:nth-child(-n+2){border-bottom:1px solid var(--ib-line-soft)}}
 @media (max-width:560px){.ib-topbar{flex-direction:row;align-items:center;flex-wrap:wrap;padding:8px 0}.ib-version{display:none}}
-@media (max-width:900px){.ib-prompt-layout{grid-template-columns:1fr}.ib-prompt-list{max-height:none;overflow:visible}}
+@media (max-width:900px){.ib-prompt-layout{grid-template-columns:1fr}.ib-prompt-list{max-height:none;overflow:visible}.ib-today-layout{grid-template-columns:1fr}.ib-today-aside{position:static;max-height:none;order:2}.ib-today-report{order:1}}
+@media (max-width:700px){.ib-today-head{flex-direction:column;align-items:stretch}.ib-today-actions{justify-content:flex-start}.ib-today-heading h2{font-size:24px}}
 @media (max-width:560px){.ib-prompt-layout{grid-template-columns:1fr}.ib-prompt-editor{padding:14px 16px}.ib-prompt-editor textarea{min-height:280px}}
 @media (max-width:560px){.ib-nav-item{padding:6px 7px;font-size:12px}.ib-nav-item.is-active{padding-left:7px}}
 body[data-ds-dark-theme] .ib-app{--ib-paper:#141713;--ib-paper-2:#1b1f1a;--ib-surface:#1a1e19;--ib-ink:#ece8dd;--ib-text:#c9c6ba;--ib-muted:#aab0a4;--ib-faint:#9aa093;--ib-line:#343a31;--ib-line-soft:#292f27;--ib-pine:#7eae91;--ib-pine-deep:#a8c9b4;--ib-pine-tint:rgba(126,174,145,.1);--ib-control-bg:#1a1e19;--ib-control-border:#3a4137;--ib-ochre:#c79a58;--ib-seal:#d46a5e;--ib-seal-tint:rgba(212,106,94,.12);background:
