@@ -185,6 +185,17 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function stripReportTitle(markdown, title) {
+      const text = String(markdown || '')
+      const match = text.match(/^\s*(#{1,3})\s+([^\n]+)\n?/)
+      if (!match) return text
+      const heading = match[2].replace(/\[[0-9]+\]/g, '').trim()
+      const normalizedTitle = String(title || '').replace(/\[[0-9]+\]/g, '').trim()
+      const same = heading === normalizedTitle
+        || (heading.length >= 12 && normalizedTitle.length >= 12 && heading.slice(0, 12) === normalizedTitle.slice(0, 12))
+      return same ? text.slice(match[0].length) : text
+    }
+
     function Today({ status, run, onRun, onOpenReport }) {
       const latest = useJson('/reports?kind=daily&limit=1')
       const recentArticles = useJson('/articles?limit=10')
@@ -198,7 +209,7 @@ window.__ModuleLoader__.load({
       const unavailable = Boolean(status.error)
       const title = unavailable ? '无法读取数据' : currentReport ? currentReport.title : '今天还没有出刊'
       const fullReport = currentReport && full.data && full.data.id === currentReport.id ? full.data : null
-      const reportBody = fullReport ? String(fullReport.markdown || '').replace(/^#\s+[^\n]+\n?/, '') : ''
+      const reportBody = fullReport ? stripReportTitle(fullReport.markdown, fullReport.title) : ''
 
       return h(
         'section',
@@ -1120,6 +1131,7 @@ window.__ModuleLoader__.load({
       if (state.loading || state.error || !report) {
         return h('section', { className: 'ib-data-page' }, h(DataState, { state, empty: '报告不存在' }), h('button', { type: 'button', className: 'ib-button', onClick: onBack }, '返回列表'))
       }
+      const reportBody = stripReportTitle(report.markdown, report.title)
       return h(
         'section',
         { className: 'ib-report' },
@@ -1134,7 +1146,7 @@ window.__ModuleLoader__.load({
         ),
         h('h1', { className: 'ib-report-title' }, report.title),
         h('p', { className: 'ib-report-brief' }, report.executiveBrief),
-        h(MarkdownView, { markdown: report.markdown, format: report.format }),
+        h(MarkdownView, { markdown: reportBody, format: report.format }),
         report.articles.length > 0 &&
           h(
             'div',
