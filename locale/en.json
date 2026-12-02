@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "title": "Intelligence Journal",
+    "description": "A daily, domain-aware intelligence desk: crawl your sources, generate daily or domain reports, and browse the article library, trends, source management, and a custom analysis prompt. Uses models already configured in DSH.",
+    "detail": "docs/DETAIL.en.md"
+  },
+  "nav": "Intelligence Journal"
+}

@@ -1,0 +1,9 @@
+# dsh-infobridge Host bundle patch.
+#
+# One Host row owns the local HTTP API, SQLite store, crawler, prompt
+# engine, and scheduler. The browser half ships through `dsh.client`
+# in package.json.
+- insert:
+    - id: dsh-infobridge
+      name: dsh-infobridge
+      config: {}

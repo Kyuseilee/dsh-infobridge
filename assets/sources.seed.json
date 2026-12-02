@@ -1,0 +1,604 @@
+{
+  "version": 3,
+  "sources": [
+    {
+      "id": "src_d4cd34e56f25",
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_f1cdd0730c77",
+      "name": "IT之家",
+      "url": "https://www.ithome.com/rss/",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_0abb84c6a91d",
+      "name": "V2EX",
+      "url": "https://v2ex.com/index.xml",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v1",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_0f3b3c28df76",
+      "name": "阮一峰的网络日志",
+      "url": "https://www.ruanyifeng.com/blog/atom.xml",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v1",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_7498de1fc982",
+      "name": "小众软件",
+      "url": "https://feed.appinn.com/",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_2a7a6697b8a0",
+      "name": "FT中文网",
+      "url": "https://www.ftchinese.com/rss/feed",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v1",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_a7e96550c173",
+      "name": "BBC中文网",
+      "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v1",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_2ef05e314598",
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "全球顶级科技创业媒体",
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_e8d31cec2893",
+      "name": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "科技产品与数字文化评测",
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_e80341808cba",
+      "name": "Wired",
+      "url": "https://www.wired.com/feed/rss",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "科技、科学与文化深度报道",
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_7357405cc254",
+      "name": "钛媒体",
+      "url": "https://www.tmtpost.com/feed",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "国内科技财经商业深度媒体",
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_076e1b3b5217",
+      "name": "奇客Solidot",
+      "url": "https://www.solidot.org/index.rss",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "面向开源社区的科技资讯，运营多年",
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_9116450aac7c",
+      "name": "人人都是产品经理",
+      "url": "https://www.woshipm.com/feed",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "产品经理与运营社区",
+        "group": "curated_v1",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_3385ff1b4408",
+      "name": "美团技术团队",
+      "url": "https://tech.meituan.com/feed",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "高质量工程实践文章，订阅人数排名前列",
+        "group": "curated_v1",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_25400dcda834",
+      "name": "FreeBuf",
+      "url": "https://www.freebuf.com/feed",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "国内领先网络安全媒体",
+        "group": "curated_v1",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_be9919cef985",
+      "name": "机核",
+      "url": "https://www.gcores.com/rss",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "游戏与文化深度内容社区，口碑极佳",
+        "group": "curated_v1",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_b1f4d89b7996",
+      "name": "触乐",
+      "url": "http://www.chuapp.com/feed",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "高质量游戏新闻与评测",
+        "group": "curated_v1",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_ca2f1fd9b2f3",
+      "name": "豆瓣最受欢迎书评",
+      "url": "https://www.douban.com/feed/review/book",
+      "type": "rss",
+      "domain": "entertainment",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "description": "豆瓣读书热门书评",
+        "group": "curated_v1",
+        "industry": "entertainment"
+      }
+    },
+    {
+      "id": "src_c90003bdb1e6",
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com/rss",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_f5e7bb02563b",
+      "name": "Dev.to",
+      "url": "https://dev.to/feed",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_d070c82cd889",
+      "name": "GitHub Blog",
+      "url": "https://github.blog/feed/",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_609d3f76cb6a",
+      "name": "CSS-Tricks",
+      "url": "https://css-tricks.com/feed/",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_9995c5d491a3",
+      "name": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/feed/",
+      "type": "rss",
+      "domain": "developer",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "developer"
+      }
+    },
+    {
+      "id": "src_6caa984b53ef",
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_a4a4a582bdc0",
+      "name": "极客公园",
+      "url": "https://www.geekpark.net/rss",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_09cc00c55fd8",
+      "name": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "type": "rss",
+      "domain": "tech",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "tech"
+      }
+    },
+    {
+      "id": "src_9ef8690612bd",
+      "name": "纽约时报 World",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_3e0883783199",
+      "name": "NPR News",
+      "url": "https://feeds.npr.org/1001/rss.xml",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_ebe3f1d5b787",
+      "name": "The Guardian World",
+      "url": "https://www.theguardian.com/world/rss",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_ecd16e1ec9b8",
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "type": "rss",
+      "domain": "news",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "news"
+      }
+    },
+    {
+      "id": "src_70f2f3a3f196",
+      "name": "CNBC Top",
+      "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_df1d388d5efd",
+      "name": "MarketWatch",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "type": "rss",
+      "domain": "finance",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "finance"
+      }
+    },
+    {
+      "id": "src_b06d0ba6c104",
+      "name": "Polygon",
+      "url": "https://www.polygon.com/rss/index.xml",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_f999b0b1ee92",
+      "name": "Eurogamer",
+      "url": "https://www.eurogamer.net/feed",
+      "type": "rss",
+      "domain": "gaming",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "gaming"
+      }
+    },
+    {
+      "id": "src_744fe6d84b0c",
+      "name": "Variety",
+      "url": "https://variety.com/feed/",
+      "type": "rss",
+      "domain": "entertainment",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "entertainment"
+      }
+    },
+    {
+      "id": "src_38431a02e9fe",
+      "name": "Hollywood Reporter",
+      "url": "https://www.hollywoodreporter.com/feed/",
+      "type": "rss",
+      "domain": "entertainment",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "entertainment"
+      }
+    },
+    {
+      "id": "src_495ad132543c",
+      "name": "Anime News Network",
+      "url": "https://www.animenewsnetwork.com/all/rss.xml",
+      "type": "rss",
+      "domain": "anime",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "anime"
+      }
+    },
+    {
+      "id": "src_481c2d0b10dc",
+      "name": "EdSurge",
+      "url": "https://www.edsurge.com/articles_rss",
+      "type": "rss",
+      "domain": "education",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "education"
+      }
+    },
+    {
+      "id": "src_0ae151e4e081",
+      "name": "Lifehacker",
+      "url": "https://lifehacker.com/rss",
+      "type": "rss",
+      "domain": "lifestyle",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "lifestyle"
+      }
+    },
+    {
+      "id": "src_81f6b85c6a84",
+      "name": "Eater",
+      "url": "https://www.eater.com/rss/index.xml",
+      "type": "rss",
+      "domain": "lifestyle",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "lifestyle"
+      }
+    },
+    {
+      "id": "src_da479ae1dab7",
+      "name": "Social Media Today",
+      "url": "https://www.socialmediatoday.com/feeds/news/",
+      "type": "rss",
+      "domain": "social",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "socialmedia"
+      }
+    },
+    {
+      "id": "src_f71f59174d3d",
+      "name": "Retail Dive",
+      "url": "https://www.retaildive.com/feeds/news/",
+      "type": "rss",
+      "domain": "shopping",
+      "enabled": true,
+      "daily": true,
+      "priority": "official_rss",
+      "metadata": {
+        "group": "curated_v2",
+        "industry": "shopping"
+      }
+    }
+  ]
+}

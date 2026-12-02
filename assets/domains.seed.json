@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "domains": [
+    {
+      "id": "daily",
+      "name": "每日综合",
+      "description": "跨领域的每日信息差：从所有每日精选源里筛出少数会改变判断的信号。",
+      "builtin": true,
+      "daily_default": true,
+      "sort_order": 0,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "tech",
+      "name": "科技互联网",
+      "description": "产品、平台、AI 与互联网公司的变化。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 10,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "finance",
+      "name": "财经金融",
+      "description": "市场、政策、公司与宏观信号。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 20,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "developer",
+      "name": "开发者",
+      "description": "开源、工程实践、工具链与技术社区。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 30,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "news",
+      "name": "新闻与社会",
+      "description": "公共议题、国际与国内时事。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 40,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "social",
+      "name": "社交与社区",
+      "description": "热榜、社区讨论与舆情温度。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 50,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "gaming",
+      "name": "游戏电竞",
+      "description": "新作、平台、折扣与玩家社区。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 60,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "entertainment",
+      "name": "娱乐影视",
+      "description": "电影、剧集、榜单与流行文化。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 70,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "anime",
+      "name": "动漫二次元",
+      "description": "新番、漫画与 ACG 资讯。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 80,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "shopping",
+      "name": "消费电商",
+      "description": "值得买、折扣与消费趋势。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 90,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "education",
+      "name": "学习教育",
+      "description": "课程、知识产品与学习方式。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 100,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "lifestyle",
+      "name": "生活方式",
+      "description": "美食、旅行、健康与日常。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 110,
+      "enabled": true,
+      "prompt": ""
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "description": "未归类的信息源与自定义内容。",
+      "builtin": true,
+      "daily_default": false,
+      "sort_order": 120,
+      "enabled": true,
+      "prompt": ""
+    }
+  ]
+}
