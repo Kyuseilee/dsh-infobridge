@@ -1,5 +1,7 @@
 # 情报志
 
+> 开源仓库：<https://github.com/Kyuseilee/dsh-infobridge>
+
 分领域每日信息差情报台，作为 [DeepSeek Harness](https://github.com/deepseek-ai) 的左侧栏独立插件运行。
 
 ![情报志](docs/preview.svg)

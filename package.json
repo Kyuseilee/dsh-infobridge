@@ -50,5 +50,13 @@
   },
   "scripts": {
     "test": "node tests/manifest.mjs && node tests/smoke.mjs && node tests/crawler.mjs && node tests/api.mjs && node tests/prompts.mjs && node tests/scheduler.mjs && node tests/trends.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kyuseilee/dsh-infobridge.git"
+  },
+  "homepage": "https://github.com/Kyuseilee/dsh-infobridge",
+  "bugs": {
+    "url": "https://github.com/Kyuseilee/dsh-infobridge/issues"
   }
 }
