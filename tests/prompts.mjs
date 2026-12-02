@@ -33,9 +33,10 @@ assert.ok(daily.system.includes('Markdown'))
 assert.ok(daily.user.includes('共 2 条'))
 assert.ok(daily.user.includes('[数字]'))
 assert.ok(!daily.user.includes('听众朋友好'))
-assert.ok(daily.user.includes('3–5'))
-assert.ok(daily.user.includes('来源'))
-assert.ok(daily.system.includes('2500–4000'))
+assert.ok(daily.user.includes('摘要'))
+assert.ok(daily.user.includes('新闻速读'))
+assert.ok(daily.user.includes('内容分析'))
+assert.ok(daily.user.includes('2500–4000'))
 
 const tech = buildReportPrompt({
   domain: { id: 'tech', name: '科技互联网', prompt: '特别关注开源模型。' },
