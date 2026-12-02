@@ -186,7 +186,7 @@ window.__ModuleLoader__.load({
     }
 
     function Today({ status, run, onRun, onOpenReport }) {
-      const latest = useJson('/reports?limit=1')
+      const latest = useJson('/reports?kind=daily&limit=1')
       const recentArticles = useJson('/articles?limit=10')
       const currentReport =
         (latest.data && latest.data.items && latest.data.items[0]) || null
@@ -1066,19 +1066,51 @@ window.__ModuleLoader__.load({
     }
 
     function ReportsView({ onOpenReport }) {
-      const state = useJson('/reports?limit=30')
-      if (state.loading || state.error || !state.data) {
-        return h(DataState, { state, empty: '还没有报告，先在“今日情报”生成一期。' })
-      }
+      const [domainId, setDomainId] = useState('')
+      const [date, setDate] = useState('')
+      const domains = useJson('/domains')
+      const query = `/reports?limit=30${domainId ? `&domainId=${encodeURIComponent(domainId)}` : ''}${date ? `&date=${encodeURIComponent(date)}` : ''}`
+      const state = useJson(query)
+      const filtered = Boolean(domainId || date)
+
       return h(
         'section',
         { className: 'ib-data-page' },
-        h('div', { className: 'ib-data-head' }, h('h2', null, '往期')),
         h(
           'div',
-          { className: `ib-report-cards${state.data.items.length === 1 ? ' is-single' : ''}` },
-          state.data.items.map((report) => h(ReportCard, { key: report.id, report, onOpen: onOpenReport })),
+          { className: 'ib-data-head-row' },
+          h('div', { className: 'ib-data-head' }, h('h2', null, '往期')),
+          h(
+            'div',
+            { className: 'ib-toolbar' },
+            h('select', {
+              className: 'ib-input',
+              value: domainId,
+              'aria-label': '按领域过滤',
+              onChange: (event) => setDomainId(event.target.value),
+            },
+              h('option', { value: '' }, '全部领域'),
+              (domains.data || []).map((domain) => h('option', { key: domain.id, value: domain.id }, domain.name)),
+            ),
+            h('input', {
+              className: 'ib-input',
+              type: 'date',
+              value: date,
+              'aria-label': '按日期过滤',
+              onChange: (event) => setDate(event.target.value),
+            }),
+            filtered && h('button', { type: 'button', className: 'ib-button', onClick: () => { setDomainId(''); setDate('') } }, '清除筛选'),
+          ),
         ),
+        state.loading || state.error || !state.data
+          ? h(DataState, { state, empty: '还没有报告，先在“今日情报”生成一期。' })
+          : state.data.items.length === 0
+            ? h('p', { className: 'ib-data-state' }, filtered ? '没有符合条件的报告。' : '还没有报告，先在“今日情报”生成一期。')
+            : h(
+                'div',
+                { className: `ib-report-cards${state.data.items.length === 1 ? ' is-single' : ''}` },
+                state.data.items.map((report) => h(ReportCard, { key: report.id, report, onOpen: onOpenReport })),
+              ),
       )
     }
 

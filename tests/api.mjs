@@ -143,6 +143,12 @@ try {
   assert.equal(reports.body.data.total, 1)
   assert.equal(reports.body.data.items[0].kind, 'daily')
   assert.equal(reports.body.data.items[0].format, 'markdown')
+  const dailyOnly = await call('GET', '/dsh-infobridge/api/reports?kind=daily')
+  assert.ok(dailyOnly.body.data.items.every((item) => item.kind === 'daily'))
+  const localDate = new Date().toLocaleDateString('en-CA')
+  const byDate = await call('GET', `/dsh-infobridge/api/reports?date=${encodeURIComponent(localDate)}`)
+  assert.ok(byDate.body.data.total >= 1)
+
   const report = await call('GET', `/dsh-infobridge/api/reports/${run.body.data.reportId}`)
   assert.equal(report.status, 200)
   assert.ok(report.body.data.markdown.includes('测试报告'))
