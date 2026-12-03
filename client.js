@@ -187,13 +187,19 @@ window.__ModuleLoader__.load({
 
     function stripReportTitle(markdown, title) {
       const text = String(markdown || '')
-      const match = text.match(/^\s*(#{1,3})\s+([^\n]+)\n?/)
-      if (!match) return text
-      const heading = match[2].replace(/\[[0-9]+\]/g, '').trim()
+      const lines = text.split('\n')
+      let index = 0
+      while (index < lines.length && !lines[index].trim()) index += 1
+      if (index >= lines.length) return text
+      const raw = lines[index].trim()
+      const heading = raw.replace(/^#{1,3}\s*/, '').replace(/\[[0-9]+\]/g, '').trim()
       const normalizedTitle = String(title || '').replace(/\[[0-9]+\]/g, '').trim()
       const same = heading === normalizedTitle
         || (heading.length >= 12 && normalizedTitle.length >= 12 && heading.slice(0, 12) === normalizedTitle.slice(0, 12))
-      return same ? text.slice(match[0].length) : text
+      if (!same) return text
+      lines.splice(index, 1)
+      while (index < lines.length && !lines[index].trim()) lines.splice(index, 1)
+      return lines.join('\n').replace(/^\n+/, '')
     }
 
     function Today({ status, run, onRun, onOpenReport }) {
