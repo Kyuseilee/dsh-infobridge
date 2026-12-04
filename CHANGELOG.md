@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+安全修复：
+
+- `/dsh-infobridge/api` 不再绕过 DSH 的 Web 准入检查；所有请求先经过 `ctx.connection.requestRejection`，未认证返回 401，Host/Origin 不可信返回 403。
+- 依赖 DSH 的 `connection` 服务；与 DSH Web 的浏览器 Cookie / API Peer 认证保持一致。
+
 ## 1.0.0
 
 首个独立版本：

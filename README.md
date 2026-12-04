@@ -158,6 +158,8 @@ node scripts/build-prompts.mjs
 - `PUT /dsh-infobridge/api/prompts/global`、`/prompts/trend`、`/prompts/domains/:id`
 - `GET/PUT /dsh-infobridge/api/settings`
 
+这些路由不是裸 HTTP：Host 在分发前调用 DSH 的 `ctx.connection.requestRejection`，未认证请求返回 401，Host/Origin 不可信返回 403。浏览器端使用 DSH 同一套 Cookie / API Peer 认证，不额外保存凭据。
+
 ## 界面
 
 - 纸白 / 松绿 / 赭石 / 印章红的编辑式风格。

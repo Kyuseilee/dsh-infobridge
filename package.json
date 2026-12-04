@@ -1,6 +1,6 @@
 {
   "name": "dsh-infobridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "type": "module",
   "description": "情报志 — 分领域每日信息差情报台，DSH 左侧栏插件。",

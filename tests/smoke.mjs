@@ -132,11 +132,25 @@ const hostCtx = {
       return () => {}
     },
   },
+  connection: {
+    requestRejection(request) {
+      assert.ok(request.headers, 'admission should receive request headers')
+      return undefined
+    },
+  },
 }
 applyHost(hostCtx, { dataDir: tempDir })
 
 assert.equal(route.kind, 'prefix')
 assert.equal(route.path, '/dsh-infobridge/api')
+// The raw webServer route must use DSH admission, not just same-origin.
+hostCtx.connection.requestRejection = () => 401
+const denied = await call('GET', '/dsh-infobridge/api/status')
+assert.equal(denied.status, 401)
+assert.equal(denied.body.ok, false)
+assert.ok(denied.body.error.includes('DSH'))
+hostCtx.connection.requestRejection = () => undefined
+
 
 async function call(method, path, body) {
   const req = Readable.from(body === undefined ? [] : [Buffer.from(JSON.stringify(body))])
